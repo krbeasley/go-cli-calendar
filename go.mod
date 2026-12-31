@@ -1,3 +1,3 @@
-module calendar
+module cal
 
 go 1.27.5
