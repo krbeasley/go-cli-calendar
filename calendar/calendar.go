@@ -1,6 +1,7 @@
 package calendar
 
 import (
+	"cal/config"
 	"cal/term"
 	"fmt"
 	"math"
@@ -21,8 +22,8 @@ type Date struct {
 	MonthStr string
 }
 
-func GetCurrentDate() Date {
-	loc, err := time.LoadLocation("America/Chicago")
+func GetCurrentDate(cfg config.Config) Date {
+	loc, err := time.LoadLocation(cfg.TimeZone)
 	if err != nil {
 		fmt.Println("Error getting timezone")
 		os.Exit(1)
