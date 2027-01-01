@@ -2,6 +2,7 @@ package config
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"strings"
 )
@@ -54,7 +55,11 @@ func GetConfig(filepath string) (cfg Config, ok bool) {
 }
 
 func writeConfig(filepath string, cfg Config) {
+	sb := strings.Builder{}
+	fmt.Fprintf(&sb, "DaysAhead=%d\n", cfg.DaysAhead)
+	fmt.Fprintf(&sb, "TimeZone=%s\n", cfg.TimeZone)
 
+	os.WriteFile(filepath, []byte(sb.String()), 0644)
 }
 
 func parseConfig(fileContents string) Config {
